@@ -1,0 +1,10 @@
+# Aplicação
+fastapi==0.165.2
+uvicorn==0.56.0
+
+# Testes
+pytest==9.2.0
+httpx==0.29.0
+
+# Segurança
+pip-audit==2.10.1
