@@ -1,0 +1,13 @@
+# Configuração local (pode conter dados sensíveis)
+.env
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Editores
+.vscode/
+.idea/
