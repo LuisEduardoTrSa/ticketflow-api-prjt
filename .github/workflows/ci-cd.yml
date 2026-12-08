@@ -32,3 +32,48 @@ jobs:
 
       - name: Auditoria de segurança
         run: pip-audit -r requirements.txt
+
+  # Entrega: constrói a imagem e publica no GHCR (só em push na main ou em tag v*)
+  docker:
+    needs: ci
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Login no GHCR
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Gerar tags da imagem
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ghcr.io/luiseduardotrsa/ticketflow-api-prjt
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha
+            type=ref,event=tag
+
+      - name: Build e publicação da imagem
+        id: build
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+
+      - name: Scan de segurança da imagem
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: ghcr.io/luiseduardotrsa/ticketflow-api-prjt@${{ steps.build.outputs.digest }}
+          severity: CRITICAL,HIGH
+          exit-code: "0"
