@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field
 # ---------------------------------------------------------------------------
 # Configuração (variáveis de ambiente)
 # ---------------------------------------------------------------------------
-APP_VERSION = os.getenv("APP_VERSION", "1.0.0")
+APP_VERSION = os.getenv("APP_VERSION", "1.1.0")
 LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO").upper()
 APP_PORT = int(os.getenv("APP_PORT", "8000"))
 
@@ -102,7 +102,7 @@ async def logar_requisicao(request: Request, call_next):
 # ---------------------------------------------------------------------------
 @app.get("/health")
 def health():
-    return {"status": "ok", "versao": APP_VERSION}
+    return {"status": "ok", "versao": APP_VERSION, "total_chamados": len(tickets)}
 
 
 @app.post("/tickets", status_code=201)

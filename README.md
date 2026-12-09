@@ -61,7 +61,7 @@ uvicorn main:app
 
 | Variável | Padrão | Função |
 |---|---|---|
-| `APP_VERSION` | `1.0.0` | Versão informada no `/health` |
+| `APP_VERSION` | `1.1.0` | Versão informada no `/health` |
 | `LOG_LEVEL` | `INFO` | Nível dos logs |
 | `APP_PORT` | `8000` | Porta publicada no computador |
 | `IMAGE_TAG` | `latest` | Versão da imagem usada pelo Compose |
@@ -221,7 +221,7 @@ Para atualizar a `latest` já baixada, rode `docker compose pull` antes do `up`.
 
 ## Monitoramento
 
-- **`/health`:** responde `{"status": "ok", "versao": "..."}` enquanto a API está no ar.
+- **`/health`:** responde `{"status": "ok", "versao": "...", "total_chamados": 0}` enquanto a API está no ar.
 - **Healthcheck do Docker:** o container consulta o `/health` a cada 30 segundos. O resultado aparece na coluna STATUS do `docker compose ps` como `healthy` ou `unhealthy`.
 - **Logs:** `docker compose logs -f` mostra os logs em tempo real, no formato `data | nível | mensagem`. Cada requisição gera uma linha com método, rota, status e tempo.
 
