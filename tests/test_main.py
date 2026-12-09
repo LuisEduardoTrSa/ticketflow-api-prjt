@@ -35,6 +35,7 @@ def test_health_retorna_ok():
     resposta = client.get("/health")
     assert resposta.status_code == 200
     assert resposta.json()["status"] == "ok"
+    assert resposta.json()["total_chamados"] == 0
 
 
 def test_criar_chamado_valido():
