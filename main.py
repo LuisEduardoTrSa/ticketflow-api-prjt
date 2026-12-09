@@ -61,6 +61,7 @@ PROXIMO_STATUS = {
     "aberto": "em_andamento",
     "em_andamento": "resolvido",
     "resolvido": "fechado",
+    "fechado": "aberto",
 }
 
 
@@ -135,10 +136,6 @@ def buscar_ticket(ticket_id: int) -> Ticket:
 @app.patch("/tickets/{ticket_id}/status")
 def alterar_status(ticket_id: int, dados: StatusEntrada) -> Ticket:
     ticket = buscar_ou_404(ticket_id)
-
-    if ticket.status == "fechado":
-        logger.warning("Chamado %s está fechado e não pode mudar de status", ticket_id)
-        raise HTTPException(status_code=400, detail="Chamado fechado não pode mudar de status")
 
     if dados.status != PROXIMO_STATUS[ticket.status]:
         logger.warning(
