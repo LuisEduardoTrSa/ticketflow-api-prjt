@@ -208,6 +208,8 @@ curl http://localhost:8000/health
 
 Para atualizar a `latest` já baixada, rode `docker compose pull` antes do `up`.
 
+O campo `versao` do `/health` vem do `APP_VERSION` do `.env`. Para cada imagem informar a própria versão, remova essa linha do `.env`. A tag realmente em uso aparece no `docker compose ps`.
+
 ## Segurança
 
 | Medida | Como protege |
@@ -247,8 +249,8 @@ Como identificar uma falha depois de implantar:
 | Pipeline com sucesso após a correção | https://github.com/LuisEduardoTrSa/ticketflow-api-prjt/actions/runs/48198557300 |
 | Pull Request que introduziu a falha | https://github.com/LuisEduardoTrSa/ticketflow-api-prjt/pull/5 |
 | Pull Request da correção | https://github.com/LuisEduardoTrSa/ticketflow-api-prjt/pull/6 |
-| Pipeline da release v1.0.0 | <!-- preencher: link da execução do Actions da tag v1.0.0 --> |
-| Pipeline da release v1.1.0 | <!-- preencher: link da execução do Actions da tag v1.1.0 --> |
+| Pipeline da release v1.0.0 | https://github.com/LuisEduardoTrSa/ticketflow-api-prjt/actions/runs/48202754179 |
+| Pipeline da release v1.1.0 | https://github.com/LuisEduardoTrSa/ticketflow-api-prjt/actions/runs/48203600101 |
 
 ### A falha controlada
 
