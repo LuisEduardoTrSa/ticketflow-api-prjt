@@ -9,22 +9,16 @@ from typing import Literal
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field
 
-# ---------------------------------------------------------------------------
 # Configuração (variáveis de ambiente)
-# ---------------------------------------------------------------------------
 APP_VERSION = os.getenv("APP_VERSION", "1.1.0")
 LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO").upper()
 APP_PORT = int(os.getenv("APP_PORT", "8000"))
 
-# ---------------------------------------------------------------------------
 # Logs
-# ---------------------------------------------------------------------------
 logging.basicConfig(level=LOG_LEVEL, format="%(asctime)s | %(levelname)s | %(message)s")
 logger = logging.getLogger("ticketflow")
 
-# ---------------------------------------------------------------------------
 # Modelos
-# ---------------------------------------------------------------------------
 Prioridade = Literal["baixa", "media", "alta"]
 Status = Literal["aberto", "em_andamento", "resolvido", "fechado"]
 
@@ -50,9 +44,7 @@ class StatusEntrada(BaseModel):
     status: Status
 
 
-# ---------------------------------------------------------------------------
 # Armazenamento em memória e regras de negócio
-# ---------------------------------------------------------------------------
 tickets: dict[int, Ticket] = {}
 proximo_id = 1
 
@@ -71,9 +63,7 @@ def buscar_ou_404(ticket_id: int) -> Ticket:
     return tickets[ticket_id]
 
 
-# ---------------------------------------------------------------------------
 # Aplicação e middleware de log
-# ---------------------------------------------------------------------------
 app = FastAPI(
     title="TicketFlow",
     description="API de help desk para abertura e acompanhamento de chamados de TI",
@@ -97,9 +87,7 @@ async def logar_requisicao(request: Request, call_next):
     return resposta
 
 
-# ---------------------------------------------------------------------------
 # Rotas
-# ---------------------------------------------------------------------------
 @app.get("/health")
 def health():
     return {"status": "ok", "versao": APP_VERSION, "total_chamados": len(tickets)}
